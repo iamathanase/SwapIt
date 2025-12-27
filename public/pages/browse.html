@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browse Items — SwapIt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <script src="../assets/js/theme-toggle.js"></script>
+  <script src="../assets/js/auth-client.js"></script>
+  <style>
+    body { background: var(--bg); min-height: 100vh; padding-top: 80px; }
+    .topnav { position: fixed; top: 0; left: 0; right: 0; background: rgba(17,19,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #1e2330; z-index: 1000; padding: 1rem 0; }
+    .topnav .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 1.5rem; font-weight: 700; }
+    .nav-brand img { width: 40px; height: 40px; border-radius: 50%; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px; padding: 0.5rem 0; }
+    .nav-links a:hover, .nav-links a.active { color: var(--brand); }
+    .nav-links a.active { border-bottom: 2px solid var(--brand); }
+    .nav-user { display: flex; align-items: center; gap: 1rem; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--brand); object-fit: cover; }
+    .btn--danger { background: rgba(255,107,107,0.1); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .browse-container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+    .page-header { text-align: center; padding: 2rem; background: linear-gradient(135deg, rgba(126,249,255,0.1), rgba(91,124,254,0.1)); border-radius: 16px; margin-bottom: 2rem; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #7ef9ff, #5b7cfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+    .page-header p { color: #9aa5c3; margin-top: 1rem; }
+    .filters { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 2rem; padding: 1rem; background: rgba(21,24,36,0.8); border-radius: 12px; }
+    .filters label { font-weight: 600; margin-right: 0.5rem; }
+    .filters select, .filters input { padding: 0.5rem; background: #0a0b10; border: 1px solid #1e2434; border-radius: 8px; color: #fff; }
+    .filters input[type="number"] { width: 80px; }
+    #pageSearch { padding: 0.75rem 1rem; width: 300px; background: #0a0b10; border: 1px solid #1e2434; border-radius: 10px; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Fixed Navigation -->
+  <nav class="topnav">
+    <div class="container">
+      <a href="dashboard.html" class="nav-brand">
+        <img src="../assets/images/logo.png" alt="SwapIt">
+        <span>SwapIt</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="browse.html" class="active"><i class="fas fa-search"></i> Browse</a></li>
+        <li><a href="add-listing.html"><i class="fas fa-plus-circle"></i> Add Listing</a></li>
+        <li><a href="my-requests.html"><i class="fas fa-exchange-alt"></i> My Requests</a></li>
+        <li><a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a></li>
+        <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+      </ul>
+      <div class="nav-user">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+        </button>
+        <a href="profile.html"><img src="../assets/images/logo.png" alt="User" class="user-avatar" id="userAvatar"></a>
+        <button class="btn--danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="browse-container">
+    <div class="page-header">
+      <h1>Discover Amazing Items</h1>
+      <p>Your marketplace for peer-to-peer sharing — borrow, lend, thrive!</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div>
+        <label>Category</label>
+        <select id="filterCategory">
+          <option value="">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="transport">Transport</option>
+          <option value="books">Books</option>
+          <option value="clothing">Clothing</option>
+          <option value="music">Music</option>
+          <option value="sports">Sports</option>
+          <option value="home">Home</option>
+          <option value="tools">Tools</option>
+        </select>
+      </div>
+      <div>
+        <label>Location</label>
+        <select id="filterLocation">
+          <option value="">All</option>
+          <option value="accra">Accra</option>
+          <option value="tema">Tema</option>
+          <option value="kumasi">Kumasi</option>
+          <option value="berekuso">Berekuso</option>
+        </select>
+      </div>
+      <div>
+        <label>Price (GHS)</label>
+        <input id="filterMin" type="number" placeholder="Min"> —
+        <input id="filterMax" type="number" placeholder="Max">
+      </div>
+      <div>
+        <label>Sort</label>
+        <select id="sortBy">
+          <option value="recent">Most Recent</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+      <div style="margin-left:auto">
+        <input id="pageSearch" type="search" placeholder="Search items...">
+      </div>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="cards cards--4" id="itemsGrid">
+      <div style="padding:40px;text-align:center;color:#7ef9ff">
+        <i class="fas fa-spinner fa-spin" style="font-size:2rem"></i>
+        <p style="margin-top:1rem">Loading items...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div id="notification" style="position:fixed;top:100px;right:20px;padding:16px 24px;background:linear-gradient(135deg,#7ef9ff,#5b7cfe);color:#0a0b10;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.3);transform:translateX(400px);transition:transform 0.3s ease;z-index:10000">
+    <span id="notificationText"></span>
+  </div>
+
+  <script>
+    window.showNotification = function(message) {
+      const notification = document.getElementById('notification');
+      document.getElementById('notificationText').textContent = message;
+      notification.style.transform = 'translateX(0)';
+      setTimeout(() => notification.style.transform = 'translateX(400px)', 3000);
+    };
+  </script>
+  <script src="../assets/js/browse.js"></script>
+  <script src="../assets/js/nav-auth-topnav.js"></script>
+</body>
+</html>

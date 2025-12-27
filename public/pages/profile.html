@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile — SwapIt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <script src="../assets/js/theme-toggle.js"></script>
+  <script src="../assets/js/auth-client.js"></script>
+  <style>
+    .profile-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .profile-header {
+      background: linear-gradient(180deg, #151824, #0f1118);
+      border: 1px solid #1e2434;
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .avatar-section {
+      position: relative;
+    }
+    .avatar-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #7ef9ff;
+      box-shadow: 0 8px 24px rgba(126, 249, 255, 0.2);
+    }
+    .avatar-upload-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(135deg, #7ef9ff, #5b7cfe);
+      color: #0a0b10;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-size: 1.2rem;
+    }
+    .avatar-upload-btn:hover {
+      transform: scale(1.1);
+    }
+    .profile-info {
+      flex: 1;
+    }
+    .profile-name {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .profile-email {
+      color: #9aa5c3;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .profile-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #7ef9ff;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: #9aa5c3;
+    }
+    .profile-section {
+      background: #11131a;
+      border: 1px solid #1e2434;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .form-field {
+      margin-bottom: 20px;
+    }
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ecf1ff;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0a0b10;
+      border: 1px solid #1e2434;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .form-field input:focus {
+      outline: none;
+      border-color: #7ef9ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Navigation -->
+  <nav class="topnav" style="position:fixed;top:0;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:1000;padding:1rem 0">
+    <div class="container" style="max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between">
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-size:1.5rem;font-weight:700">
+        <img src="../assets/images/logo.png" alt="SwapIt" style="width:40px;height:40px;border-radius:50%">
+        <span>SwapIt</span>
+      </a>
+      <ul style="display:flex;align-items:center;gap:1.5rem;list-style:none;margin:0;padding:0">
+        <li><a href="dashboard.html" style="color:var(--muted);text-decoration:none;font-weight:500"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="browse.html" style="color:var(--muted);text-decoration:none;font-weight:500"><i class="fas fa-search"></i> Browse</a></li>
+        <li><a href="add-listing.html" style="color:var(--muted);text-decoration:none;font-weight:500"><i class="fas fa-plus-circle"></i> Add Listing</a></li>
+        <li><a href="my-requests.html" style="color:var(--muted);text-decoration:none;font-weight:500"><i class="fas fa-exchange-alt"></i> My Requests</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+        </button>
+        <a href="profile.html" style="color:var(--brand);text-decoration:none;font-weight:600"><i class="fas fa-user"></i> Profile</a>
+        <button class="btn btn--danger btn--sm" id="logoutBtn" style="background:rgba(255,107,107,0.1);color:#ff6b6b;border:1px solid rgba(255,107,107,0.3);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-weight:600"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding:120px 24px 48px">
+    <div class="profile-container">
+      <div style="margin-bottom:2rem">
+        <a href="dashboard.html" style="color:#7ef9ff;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+
+      <div class="profile-header">
+        <div class="avatar-section">
+          <img id="avatar" class="avatar-img" src="" alt="Profile Avatar" style="display:none;">
+          <label for="avatarInput" class="avatar-upload-btn">
+            <i class="fas fa-camera"></i>
+          </label>
+          <input id="avatarInput" type="file" accept="image/*" style="display:none">
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name" id="profileName">John Doe</h1>
+          <p class="profile-email" id="profileEmail">john.doe@ashesi.edu.gh</p>
+          <div style="display:flex;gap:8px">
+            <span style="background:rgba(126,249,255,0.1);color:#7ef9ff;padding:6px 14px;border-radius:6px;font-size:0.875rem">
+              <i class="fas fa-star"></i> Verified Member
+            </span>
+            <span style="background:rgba(91,124,254,0.1);color:#5b7cfe;padding:6px 14px;border-radius:6px;font-size:0.875rem">
+              Member since 2024
+            </span>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Listings</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">12</div>
+              <div class="stat-label">Borrows</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">4.8</div>
+              <div class="stat-label">Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">
+          <i class="fas fa-user-edit"></i>
+          Personal Information
+        </h2>
+        <div class="form-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" value="John Doe">
+        </div>
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" value="john.doe@ashesi.edu.gh" readonly style="background:#0a0b10;opacity:0.6">
+          <p style="color:#9aa5c3;font-size:0.875rem;margin-top:4px">Email cannot be changed</p>
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" value="+233 24 123 4567" placeholder="+233 XX XXX XXXX">
+        </div>
+        <div class="form-field">
+          <label for="location">Location</label>
+          <input type="text" id="location" value="Ashesi University, Berekuso" placeholder="Your location">
+        </div>
+        <button id="saveProfile" class="btn btn--primary" style="padding:12px 32px">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">
+          <i class="fas fa-bell"></i>
+          Notification Preferences
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+            <input type="checkbox" checked style="width:20px;height:20px">
+            <span>Email notifications for new borrow requests</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+            <input type="checkbox" checked style="width:20px;height:20px">
+            <span>Reminders for upcoming returns</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+            <input type="checkbox" style="width:20px;height:20px">
+            <span>Weekly summary of activity</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">
+          <i class="fas fa-shield-alt"></i>
+          Account Security
+        </h2>
+        <button class="btn btn--ghost">
+          <i class="fas fa-key"></i> Change Password
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sitefoot">
+    <div class="container">
+      <div class="sitefoot__bottom">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%">
+          <img src="../assets/images/logo.png" alt="SwapIt Logo" style="width:32px;height:32px;border-radius:50%;object-fit:cover">
+          <small>SwapIt Ltd. &copy; All rights reserved <span id="year">2025</span></small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Toast notification function
+    window.showToast = function(message, type = 'info', title = '') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        warning: 'fa-exclamation-triangle',
+        info: 'fa-info-circle'
+      };
+      
+      const titles = {
+        success: title || 'Success',
+        error: title || 'Error',
+        warning: title || 'Warning',
+        info: title || 'Info'
+      };
+      
+      toast.innerHTML = `
+        <i class="fas ${icons[type]} toast-icon"></i>
+        <div class="toast-content">
+          <div class="toast-title">${titles[type]}</div>
+          <div class="toast-message">${message}</div>
+        </div>
+      `;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideOutRight 0.3s ease-in';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    };
+  </script>
+  <script src="../assets/js/profile.js"></script>
+  <script src="../assets/js/nav-auth-topnav.js"></script>
+</body>
+</html>

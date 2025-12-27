@@ -1,0 +1,343 @@
+/* ------------------------------------------------------------
+   Theme System - Dark & Light Mode
+------------------------------------------------------------ */
+
+/* Dark Mode (Default) */
+:root {
+  --bg: #0a0b10;
+  --bg-secondary: #11131a;
+  --panel: #151824;
+  --panel-hover: #1a1d2e;
+  --text: #ecf1ff;
+  --text-secondary: #cbd6ff;
+  --muted: #9aa5c3;
+  --line: #1e2330;
+  --line-light: #2a2f45;
+  --brand: #7ef9ff;
+  --brand-dark: #5b7cfe;
+  --brand-mag: #ff7df2;
+  --success: #00ff7f;
+  --warning: #ffd700;
+  --danger: #ff6b6b;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --nav-bg: rgba(17, 19, 26, 0.95);
+  --input-bg: #0a0b10;
+  --card-bg: linear-gradient(180deg, #151824, #0f1118);
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-secondary: #ffffff;
+  --panel: #ffffff;
+  --panel-hover: #f1f5f9;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-light: #cbd5e1;
+  --brand: #0891b2;
+  --brand-dark: #4f46e5;
+  --brand-mag: #db2777;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --input-bg: #ffffff;
+  --card-bg: #ffffff;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  transition: all 0.3s ease;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+  background: var(--panel-hover);
+  transform: scale(1.05);
+}
+
+.theme-toggle .fa-sun {
+  display: none;
+  color: #f59e0b;
+}
+
+.theme-toggle .fa-moon {
+  display: block;
+  color: var(--brand);
+}
+
+[data-theme="light"] .theme-toggle .fa-sun {
+  display: block;
+}
+
+[data-theme="light"] .theme-toggle .fa-moon {
+  display: none;
+}
+
+/* ============================================
+   LIGHT MODE OVERRIDES
+   ============================================ */
+
+/* Body & Background */
+[data-theme="light"] body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Navigation */
+[data-theme="light"] .topnav,
+[data-theme="light"] .nav,
+[data-theme="light"] header.nav {
+  background: var(--nav-bg) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+[data-theme="light"] .nav-brand,
+[data-theme="light"] .logo {
+  color: var(--text) !important;
+}
+
+[data-theme="light"] .nav-links a,
+[data-theme="light"] .nav__menu a {
+  color: var(--muted) !important;
+}
+
+[data-theme="light"] .nav-links a:hover,
+[data-theme="light"] .nav-links a.active,
+[data-theme="light"] .nav__menu a:hover {
+  color: var(--brand) !important;
+}
+
+/* Buttons */
+[data-theme="light"] .btn--primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .btn--secondary,
+[data-theme="light"] .btn--outline {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="light"] .btn--secondary:hover,
+[data-theme="light"] .btn--outline:hover {
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
+}
+
+[data-theme="light"] .btn--danger {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: var(--danger) !important;
+  border-color: rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Cards & Panels */
+[data-theme="light"] .welcome-section,
+[data-theme="light"] .section-card,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .form-card,
+[data-theme="light"] .profile-header,
+[data-theme="light"] .profile-section {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 1px 3px var(--shadow) !important;
+}
+
+[data-theme="light"] .listing-card,
+[data-theme="light"] .request-card,
+[data-theme="light"] .card {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+}
+
+[data-theme="light"] .listing-card:hover,
+[data-theme="light"] .request-card:hover,
+[data-theme="light"] .card:hover {
+  border-color: var(--brand) !important;
+  box-shadow: 0 4px 12px var(--shadow) !important;
+}
+
+/* Forms & Inputs */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background: var(--input-bg) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1) !important;
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+/* Text Colors */
+[data-theme="light"] .stat-number,
+[data-theme="light"] .card__price {
+  color: var(--brand) !important;
+}
+
+[data-theme="light"] .stat-label,
+[data-theme="light"] .card__meta,
+[data-theme="light"] .card__location,
+[data-theme="light"] .card__owner,
+[data-theme="light"] .helper-text,
+[data-theme="light"] .form-subtitle {
+  color: var(--muted) !important;
+}
+
+/* Page Headers */
+[data-theme="light"] .page-header {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.08), rgba(79, 70, 229, 0.08)) !important;
+}
+
+[data-theme="light"] .page-header h1,
+[data-theme="light"] .welcome-content h1 {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Filters */
+[data-theme="light"] .filters {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Tabs */
+[data-theme="light"] .tab-btn {
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+}
+
+[data-theme="light"] .tab-btn:hover {
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
+}
+
+[data-theme="light"] .tab-btn.active {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Toasts & Notifications */
+[data-theme="light"] .toast,
+[data-theme="light"] #notification {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  box-shadow: 0 4px 12px var(--shadow) !important;
+}
+
+/* Modals */
+[data-theme="light"] .modal-content,
+[data-theme="light"] .modal-overlay .modal-content {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+}
+
+/* Empty States */
+[data-theme="light"] .empty-state {
+  color: var(--muted) !important;
+}
+
+/* Activity Items */
+[data-theme="light"] .activity-item {
+  border-bottom-color: var(--line) !important;
+}
+
+/* Footer */
+[data-theme="light"] .sitefoot,
+[data-theme="light"] footer {
+  border-top-color: var(--line) !important;
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+}
+
+/* Auth Pages */
+[data-theme="light"] .auth-form-section {
+  background: var(--panel) !important;
+}
+
+[data-theme="light"] .form-title {
+  color: var(--text) !important;
+}
+
+/* Hero Section */
+[data-theme="light"] .hero {
+  background: var(--bg) !important;
+}
+
+[data-theme="light"] .hero__sub {
+  color: var(--muted) !important;
+}
+
+/* Dropdown Menus */
+[data-theme="light"] .account-dropdown-menu {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 4px 12px var(--shadow) !important;
+}
+
+[data-theme="light"] .account-dropdown-menu a {
+  color: var(--text) !important;
+}
+
+[data-theme="light"] .account-dropdown-menu a:hover {
+  background: var(--panel-hover) !important;
+}
+
+/* Status Badges */
+[data-theme="light"] .status-pending {
+  background: rgba(217, 119, 6, 0.1) !important;
+  color: var(--warning) !important;
+}
+
+[data-theme="light"] .status-accepted {
+  background: rgba(8, 145, 178, 0.1) !important;
+  color: var(--brand) !important;
+}
+
+[data-theme="light"] .status-completed {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: var(--success) !important;
+}
+
+[data-theme="light"] .status-rejected {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: var(--danger) !important;
+}
+
+/* Smooth Transitions */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease;
+}

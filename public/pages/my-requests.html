@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Requests — SwapIt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <script src="../assets/js/theme-toggle.js"></script>
+  <script src="../assets/js/auth-client.js"></script>
+  <style>
+    body { background: var(--bg); min-height: 100vh; padding-top: 80px; }
+    .topnav { position: fixed; top: 0; left: 0; right: 0; background: rgba(17,19,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #1e2330; z-index: 1000; padding: 1rem 0; }
+    .topnav .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 1.5rem; font-weight: 700; }
+    .nav-brand img { width: 40px; height: 40px; border-radius: 50%; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px; padding: 0.5rem 0; }
+    .nav-links a:hover, .nav-links a.active { color: var(--brand); }
+    .nav-links a.active { border-bottom: 2px solid var(--brand); }
+    .nav-user { display: flex; align-items: center; gap: 1rem; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--brand); object-fit: cover; }
+    .btn--danger { background: rgba(255,107,107,0.1); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .requests-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .page-title { font-size: 2rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: center; gap: 12px; }
+    .page-title i { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <!-- Fixed Navigation -->
+  <nav class="topnav">
+    <div class="container">
+      <a href="dashboard.html" class="nav-brand">
+        <img src="../assets/images/logo.png" alt="SwapIt">
+        <span>SwapIt</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="browse.html"><i class="fas fa-search"></i> Browse</a></li>
+        <li><a href="add-listing.html"><i class="fas fa-plus-circle"></i> Add Listing</a></li>
+        <li><a href="my-requests.html" class="active"><i class="fas fa-exchange-alt"></i> My Requests</a></li>
+        <li><a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a></li>
+        <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+      </ul>
+      <div class="nav-user">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+        </button>
+        <a href="profile.html"><img src="../assets/images/logo.png" alt="User" class="user-avatar" id="userAvatar"></a>
+        <button class="btn--danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="requests-container">
+    <h1 class="page-title"><i class="fas fa-exchange-alt"></i> My Requests</h1>
+    
+    <div class="tabs" style="display:flex;gap:1rem;margin-bottom:2rem">
+      <button class="tab-btn active" data-tab="incoming">
+        <i class="fas fa-inbox"></i> Incoming Requests
+      </button>
+      <button class="tab-btn" data-tab="outgoing">
+        <i class="fas fa-paper-plane"></i> My Requests
+      </button>
+      <button class="tab-btn" data-tab="reviews">
+        <i class="fas fa-star"></i> Pending Reviews
+      </button>
+    </div>
+    
+    <div id="requestsContainer">
+      <div style="text-align:center;padding:3rem;color:#7ef9ff">
+        <i class="fas fa-spinner fa-spin" style="font-size:2rem"></i>
+        <p style="margin-top:1rem">Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/my-requests.js"></script>
+  <script src="../assets/js/nav-auth-topnav.js"></script>
+</body>
+</html>
